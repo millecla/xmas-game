@@ -97,7 +97,7 @@
 
       // host
       hostKeyTitle: 'Host key required',
-      hostKeyHelp: 'Open this page as /host?key=YOUR_KEY, or type the key below.',
+      hostKeyHelp: 'Type the host key below.',
       hostKeyPlaceholder: 'Host key',
       hostKeyBtn: 'Unlock',
       hostDenied: 'Wrong host key.',
@@ -225,7 +225,7 @@
       rejoin: 'Deltag igen',
 
       hostKeyTitle: 'Værtsnøgle påkrævet',
-      hostKeyHelp: 'Åbn siden som /host?key=DIN_NØGLE, eller skriv nøglen herunder.',
+      hostKeyHelp: 'Skriv værtsnøglen herunder.',
       hostKeyPlaceholder: 'Værtsnøgle',
       hostKeyBtn: 'Lås op',
       hostDenied: 'Forkert værtsnøgle.',

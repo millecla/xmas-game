@@ -20,7 +20,7 @@ npm start
 
 | Screen | URL |
 | --- | --- |
-| Host (big screen) | <http://localhost:3000/host?key=test> |
+| Host (big screen) | <http://localhost:3000/host> (key `test`) |
 | Player | <http://localhost:3000/play> (also shown as a QR code on the host screen) |
 
 Check that it runs: `npm test` (unit tests), and with the server running:
@@ -31,7 +31,7 @@ Check that it runs: `npm test` (unit tests), and with the server running:
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `PORT` | `3000` | HTTP port |
-| `HOST_KEY` | `test` locally | Secret that unlocks the host screen (`/host?key=<HOST_KEY>`). If it is unset and `NODE_ENV=production` or the app runs on Render, a random key is generated and printed in the log. |
+| `HOST_KEY` | `test` locally | Secret that unlocks the host screen. Open `/host` and type it into the form; it is never read from the URL. Required (at least 12 characters, not `test`) when `NODE_ENV=production` or the app runs on Render, otherwise the server refuses to start. |
 
 **Always set `HOST_KEY` when the app is reachable from the internet.**
 
@@ -48,8 +48,10 @@ Any Node.js host works: `npm ci`, then `node server.js`. Requirements for the ho
 `HOST_KEY` when asked. The free plan sleeps after 15 minutes without traffic, so open the host
 page a few minutes before the meeting.
 
-**Phone test without deploying:** `cloudflared tunnel --url http://localhost:3000`, then open
-`https://<random>.trycloudflare.com/host?key=test`.
+**Phone test without deploying:** start with a strong key (`HOST_KEY=$(openssl rand -base64 18) npm start`),
+run `cloudflared tunnel --url http://localhost:3000`, open `https://<random>.trycloudflare.com/host`
+(so the QR code points at the tunnel) and type the key into the form. A Quick Tunnel is open to anyone
+with the link, so close it after the game.
 
 ## Gameplay
 

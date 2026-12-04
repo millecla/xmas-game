@@ -12,15 +12,18 @@ const PORT = Number(process.env.PORT) || 3000;
 const TICK_MS = 100;      // game loop + host `race` updates (10/s)
 const ME_EVERY_MS = 250;  // player `me` updates (4/s)
 
+const IS_PROD = !!process.env.RENDER || process.env.NODE_ENV === 'production';
 let HOST_KEY = process.env.HOST_KEY;
-if (!HOST_KEY) {
-  if (process.env.RENDER || process.env.NODE_ENV === 'production') {
-    HOST_KEY = crypto.randomBytes(9).toString('base64url');
-    console.warn(`[kanerace] HOST_KEY is not set! Using a one-off key for this run: ${HOST_KEY}`);
-  } else {
-    HOST_KEY = 'test';
-    console.warn('[kanerace] HOST_KEY is not set – using "test" (local development only).');
+if (IS_PROD) {
+  // In production the key must be configured. It is never generated or printed,
+  // so it cannot end up in a log that others can read.
+  if (!HOST_KEY || HOST_KEY.length < 12 || HOST_KEY === 'test') {
+    console.error('[kanerace] HOST_KEY must be set to a secret of at least 12 characters in production. Refusing to start.');
+    process.exit(1);
   }
+} else if (!HOST_KEY) {
+  HOST_KEY = 'test';
+  console.warn('[kanerace] HOST_KEY is not set - using "test" (local development only).');
 }
 
 function keyMatches(key) {
@@ -239,5 +242,5 @@ setInterval(() => {
 }, 30_000);
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`[kanerace] listening on http://localhost:${PORT}  (host: /host?key=…, players: /play)`);
+  console.log(`[kanerace] listening on http://localhost:${PORT}  (host: /host, players: /play)`);
 });

@@ -9,23 +9,21 @@
   const socket = KR.connect();
   const clock = KR.clockSync(socket);
 
-  // Host key: from ?key=… once, then sessionStorage. Strip it from the address bar
-  // so it is not visible when the window is shared in Teams.
+  // Host key: typed into the form only, then kept in sessionStorage for reloads.
+  // A key in the URL is never used (it would pass through proxies, logs and history);
+  // an old ?key=… link is just stripped from the address bar.
   const SS_KEY = 'kanerace.hostKey';
   const ss = {
     get: () => { try { return sessionStorage.getItem(SS_KEY); } catch { return null; } },
     set: (v) => { try { sessionStorage.setItem(SS_KEY, v); } catch { /* ignore */ } },
     del: () => { try { sessionStorage.removeItem(SS_KEY); } catch { /* ignore */ } },
   };
-  let hostKey = KR.params.get('key');
-  if (hostKey) {
-    ss.set(hostKey);
+  if (KR.params.has('key')) {
     const p = new URLSearchParams(location.search);
     p.delete('key');
     history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
-  } else {
-    hostKey = ss.get();
   }
+  let hostKey = ss.get();
 
   let authed = false;
   let authError = false;
