@@ -6,7 +6,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/",
+    "test": "node --test test/game.test.js",
     "bots": "node tools/bots.js http://localhost:3000 8",
     "smoke": "node tools/smoke.js http://localhost:3000"
   },

@@ -14,7 +14,7 @@ const ME_EVERY_MS = 250;  // player `me` updates (4/s)
 
 let HOST_KEY = process.env.HOST_KEY;
 if (!HOST_KEY) {
-  if (process.env.RENDER) {
+  if (process.env.RENDER || process.env.NODE_ENV === 'production') {
     HOST_KEY = crypto.randomBytes(9).toString('base64url');
     console.warn(`[kanerace] HOST_KEY is not set! Using a one-off key for this run: ${HOST_KEY}`);
   } else {
