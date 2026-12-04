@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title data-i18n="appTitle"></title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛷</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/host.css">
+</head>
+<body>
+  <canvas class="snow-canvas" id="snow"></canvas>
+  <div class="banner" id="banner" role="status" aria-live="polite" hidden></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span class="emoji" aria-hidden="true">🛷</span> <span class="title" data-i18n="appTitle"></span></div>
+      <div class="heat-label" id="heat-label"></div>
+      <div class="top-controls" id="top-controls" hidden>
+        <button class="btn small ghost" id="btn-abort" type="button" data-i18n="abort"></button>
+        <button class="btn small ghost" id="btn-reset" type="button" data-i18n="reset"></button>
+      </div>
+    </header>
+
+    <!-- auth -->
+    <section class="view center" id="v-auth" hidden>
+      <form class="card auth-card" id="auth-form">
+        <h2 data-i18n="hostKeyTitle"></h2>
+        <p data-i18n="hostKeyHelp"></p>
+        <input id="auth-key" type="password" autocomplete="off" data-i18n-placeholder="hostKeyPlaceholder" data-i18n-aria="hostKeyPlaceholder">
+        <p class="error" id="auth-error" data-i18n="hostDenied" hidden></p>
+        <button class="btn" type="submit" data-i18n="hostKeyBtn"></button>
+      </form>
+    </section>
+
+    <!-- lobby -->
+    <section class="view lobby" id="v-lobby" hidden>
+      <div class="join-card card">
+        <h2 data-i18n="scanToJoin"></h2>
+        <div class="qr" id="qr"></div>
+        <div class="or" data-i18n="orOpen"></div>
+        <div class="join-url" id="join-url"></div>
+      </div>
+      <div class="lobby-right">
+        <div class="players-head">
+          <h2 id="players-count"></h2>
+        </div>
+        <ul class="player-cards" id="player-cards"></ul>
+        <p class="empty" id="no-players" data-i18n="noPlayersYet"></p>
+        <div class="settings">
+          <div class="setting">
+            <span class="setting-label" data-i18n="heatsLabel"></span>
+            <div class="seg" id="set-heats" role="group"></div>
+          </div>
+          <div class="setting">
+            <span class="setting-label" data-i18n="langLabel"></span>
+            <div class="seg" id="set-lang" role="group">
+              <button type="button" data-lang="en">EN</button>
+              <button type="button" data-lang="da">DA</button>
+            </div>
+          </div>
+          <div class="setting">
+            <span class="setting-label" data-i18n="obstaclesLabel"></span>
+            <div class="seg" id="set-obstacles" role="group">
+              <button type="button" data-obs="1" data-i18n="on"></button>
+              <button type="button" data-obs="0" data-i18n="off"></button>
+            </div>
+          </div>
+          <div class="setting">
+            <span class="setting-label" data-i18n="difficultyLabel"></span>
+            <div class="seg" id="set-hard" role="group" data-i18n-aria="hardHint">
+              <button type="button" data-hard="0" data-i18n="normal"></button>
+              <button type="button" data-hard="1" data-i18n="hard"></button>
+            </div>
+          </div>
+          <div class="start-row">
+            <button class="btn ghost" id="btn-practice" type="button"><span data-i18n="practice"></span>&nbsp;<small>(<span data-i18n="practiceHint"></span>)</small></button>
+            <button class="btn gold big" id="btn-start" type="button"></button>
+          </div>
+          <p class="error" id="start-error" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- race -->
+    <section class="view race" id="v-race" hidden>
+      <canvas id="track"></canvas>
+      <div class="race-clock" id="race-clock"></div>
+      <div class="big-countdown" id="big-countdown" hidden></div>
+    </section>
+
+    <!-- results / final -->
+    <section class="view results" id="v-results" hidden>
+      <h1 class="title results-title" id="results-title"></h1>
+      <div class="results-body">
+        <div class="podium" id="podium"></div>
+        <div class="card table-card">
+          <table class="scores" id="results-table"></table>
+        </div>
+      </div>
+      <div class="results-actions">
+        <button class="btn gold big" id="btn-next" type="button"></button>
+      </div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/i18n.js"></script>
+  <script src="/common.js"></script>
+  <script src="/host.js"></script>
+</body>
+</html>

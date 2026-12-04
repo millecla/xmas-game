@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#071d17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title data-i18n="appTitle"></title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛷</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/play.css">
+</head>
+<body>
+  <div class="banner" id="banner" role="status" aria-live="polite" hidden></div>
+
+  <!-- connecting -->
+  <section class="screen center" id="s-connecting">
+    <div class="big-emoji emoji" aria-hidden="true">🛷</div>
+    <p data-i18n="connecting"></p>
+  </section>
+
+  <!-- join form -->
+  <section class="screen" id="s-join" hidden>
+    <h1 class="title" data-i18n="appTitle"></h1>
+    <form id="join-form" class="card" novalidate autocomplete="off">
+      <label for="name" class="label" data-i18n="yourName"></label>
+      <input id="name" name="name" maxlength="20" required data-i18n-placeholder="namePlaceholder" enterkeyhint="go">
+      <fieldset>
+        <legend class="label" data-i18n="pickAvatar"></legend>
+        <div class="avatars" id="avatars" role="radiogroup"></div>
+      </fieldset>
+      <p class="error" id="join-error" role="alert" hidden></p>
+      <button class="btn gold wide" type="submit" data-i18n="joinBtn"></button>
+    </form>
+  </section>
+
+  <!-- lobby / waiting / results -->
+  <section class="screen center" id="s-lobby" hidden>
+    <div class="me-avatar emoji" id="lobby-avatar"></div>
+    <div class="me-name" id="lobby-name"></div>
+    <h1 class="title" id="lobby-title"></h1>
+    <p class="lead" id="lobby-sub"></p>
+    <div class="card result-card" id="result-card" hidden>
+      <div class="result-place" id="result-place"></div>
+      <div id="result-detail"></div>
+      <div class="result-points" id="result-points"></div>
+      <div id="result-total"></div>
+    </div>
+    <p class="muted" id="lobby-note"></p>
+    <div class="lobby-actions" id="lobby-actions">
+      <details class="avatar-change">
+        <summary class="btn ghost small" data-i18n="changeAvatar"></summary>
+        <div class="avatars" id="avatars-change" role="radiogroup"></div>
+      </details>
+      <button class="link" id="leave-btn" type="button" data-i18n="leave"></button>
+    </div>
+  </section>
+
+  <!-- countdown -->
+  <section class="screen center" id="s-countdown" hidden>
+    <p class="lead" data-i18n="getReady"></p>
+    <div class="countdown" id="countdown-num" aria-live="assertive"></div>
+    <p class="hint" data-hint></p>
+  </section>
+
+  <!-- race -->
+  <section class="screen race" id="s-race" hidden>
+    <header class="race-status">
+      <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div><span class="progress-sled emoji" id="progress-sled"></span></div>
+      <div class="race-line">
+        <span id="pct">0%</span>
+        <span id="rank"></span>
+        <span id="time-left"></span>
+      </div>
+      <p class="hint" data-hint></p>
+    </header>
+    <div class="pads">
+      <button class="pad" id="pad-L" type="button" data-side="L"><span class="pad-arrow" aria-hidden="true">◀</span><span class="pad-label" data-i18n="left"></span><kbd class="key">A</kbd></button>
+      <button class="pad" id="pad-R" type="button" data-side="R"><span class="pad-arrow" aria-hidden="true">▶</span><span class="pad-label" data-i18n="right"></span><kbd class="key">L</kbd></button>
+    </div>
+    <div class="overlay" id="obstacle" hidden role="dialog" aria-modal="true" aria-labelledby="obstacle-title">
+      <div class="obstacle-box">
+        <h2 id="obstacle-title" data-i18n="obstacleTitle"></h2>
+        <p class="obstacle-ask" id="obstacle-ask"></p>
+        <p class="obstacle-ask2" id="obstacle-ask2"></p>
+        <div class="arrow-seq" id="arrow-seq" hidden></div>
+        <div class="obstacle-options" id="obstacle-options"></div>
+        <p class="obstacle-keys" id="obstacle-keys" hidden></p>
+        <div class="obstacle-timer"><div id="obstacle-timer-fill"></div></div>
+      </div>
+    </div>
+    <div class="overlay snowball" id="snowball" hidden>
+      <div class="snowball-box">
+        <h2 data-i18n="snowballTitle"></h2>
+        <p class="snowball-help" data-i18n="snowballHelp"></p>
+        <p class="snowball-help2" data-i18n="snowballHelp2"></p>
+        <div class="lane" aria-hidden="true">
+          <div class="zone" id="jump-zone"></div>
+          <span class="lane-sled emoji" id="lane-sled"></span>
+          <div class="ball" id="ball"></div>
+        </div>
+        <button class="jump-btn" id="jump-btn" type="button"><span data-i18n="jumpBtn"></span><small class="jump-keys" data-i18n="jumpKeys"></small><span class="jump-cd" id="jump-cooldown"></span></button>
+      </div>
+    </div>
+    <div class="overlay frozen" id="frozen" hidden>
+      <div class="frozen-box"><div class="emoji" id="frozen-emoji">🥶</div><p id="frozen-text"></p></div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <div class="overlay finished" id="finished" hidden>
+      <div class="frozen-box"><div class="emoji">🏁</div><h2 data-i18n="finished"></h2><p data-i18n="finishedWait"></p></div>
+    </div>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/i18n.js"></script>
+  <script src="/common.js"></script>
+  <script src="/play.js"></script>
+</body>
+</html>

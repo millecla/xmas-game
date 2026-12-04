@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="appTitle"></title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛷</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared.css">
+  <style>
+    main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 32px 16px; text-align: center; }
+    .hero { font-size: 5rem; margin: 8px 0 0; }
+    h1 { font-size: clamp(2.4rem, 9vw, 3.6rem); }
+    .tagline { font-size: 1.15rem; color: var(--muted); margin: 0 0 24px; }
+    .card { text-align: left; margin-bottom: 24px; }
+    .card ol { margin: 0; padding-left: 1.3em; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <canvas class="snow-canvas" id="snow"></canvas>
+  <main>
+    <div class="hero emoji" aria-hidden="true">🛷🎅</div>
+    <h1 class="title" data-i18n="appTitle"></h1>
+    <p class="tagline" data-i18n="tagline"></p>
+    <div class="card">
+      <h2 data-i18n="introTitle"></h2>
+      <ol>
+        <li data-i18n="intro1"></li>
+        <li data-i18n="intro2"></li>
+        <li data-i18n="intro3"></li>
+        <li data-i18n="introHard"></li>
+      </ol>
+    </div>
+    <a class="btn gold" href="/play" data-i18n="joinRace"></a>
+  </main>
+  <script src="/i18n.js"></script>
+  <script src="/common.js"></script>
+  <script>
+    // The front page has no socket: it shows the default language (English).
+    // ?lang=da shows Danish.
+    I18N.apply(I18N.LANGS.includes(KR.params.get('lang')) ? KR.params.get('lang') : I18N.DEFAULT_LANG);
+    KR.snow(document.getElementById('snow'), 70);
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Render Blueprint – one free web service.
+# In Render: New → Blueprint → pick this repo, then set HOST_KEY when asked.
+services:
+  - type: web
+    name: kanerace
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST_KEY
+        sync: false
+      - key: NODE_VERSION
+        value: "20"

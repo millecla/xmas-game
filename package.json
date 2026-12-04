@@ -1,0 +1,24 @@
+{
+  "name": "kanerace",
+  "version": "1.0.0",
+  "description": "Sleigh Race – a tiny multiplayer Christmas browser game for a Teams meeting",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/",
+    "bots": "node tools/bots.js http://localhost:3000 8",
+    "smoke": "node tools/smoke.js http://localhost:3000"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}
