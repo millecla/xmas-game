@@ -101,3 +101,58 @@ body { font-size: clamp(14px, 1.15vw, 22px); }
 .table-card tr.offline td { opacity: .5; }
 .results-actions { display: flex; justify-content: center; }
 .winner-banner { text-align: center; font: 700 1.6em var(--font-head); color: var(--paper); margin: -.3em 0 0; }
+
+/* small screens (hosting from a phone or small tablet): the page scrolls, and the start
+   buttons are pinned to the bottom of the screen so the game can always be started */
+@media (max-width: 820px), (max-height: 520px) {
+  html, body { height: auto; overflow: auto; }
+  body { font-size: 15px; }
+  .app { height: auto; min-height: 100dvh; }
+  /* the race canvas needs a fixed-height page */
+  .app:has(> #v-race:not([hidden])) { height: 100dvh; }
+
+  .topbar { flex-wrap: wrap; gap: .5em .8em; padding: .5em .8em; }
+  .brand { font-size: 1.4em; }
+  .heat-label { font-size: 1.15em; order: 3; flex-basis: 100%; }
+  .top-controls { margin-left: auto; }
+
+  .view { padding: .8em; }
+
+  .lobby { gap: 1em; padding-bottom: 5.5em; }
+  .join-card h2 { font-size: 1.4em; }
+  .qr { width: min(70vw, 260px, 60dvh); }
+  .join-url { font-size: 1.2em; }
+  .players-head h2 { font-size: 1.4em; }
+  .player-cards { overflow: visible; grid-template-columns: repeat(auto-fill, minmax(8.5em, 1fr)); gap: .5em; }
+  .player-card .kick { opacity: 1; }
+
+  .settings { gap: .8em 1em; padding: .8em; }
+  .setting { flex-wrap: wrap; }
+  .start-row {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; margin: 0;
+    padding: .7em .8em calc(.7em + env(safe-area-inset-bottom)); justify-content: flex-end; flex-wrap: wrap;
+    background: rgba(7,29,23,.94); border-top: 2px solid rgba(242,193,78,.25);
+  }
+  .btn.big { font-size: 1.2em; padding: .5em 1.2em; }
+
+  .view.race { padding: .3em; }
+  .race-clock { font-size: 1.8em; top: .4em; right: .8em; }
+
+  .results-title { font-size: 1.8em; }
+  .results-body { grid-template-columns: 1fr; overflow: visible; gap: 1em; }
+  .podium { height: auto; }
+  .step .av { font-size: 3em; }
+  .step.p1 .block { height: 18vh; }
+  .step.p2 .block { height: 13vh; }
+  .step.p3 .block { height: 9vh; }
+  .table-card { max-height: none; }
+  .results-actions { position: sticky; bottom: 0; padding: .6em 0 calc(.6em + env(safe-area-inset-bottom)); background: rgba(7,29,23,.94); }
+}
+/* narrow (portrait phone): one column */
+@media (max-width: 820px) {
+  .lobby { grid-template-columns: 1fr; }
+}
+/* short (landscape phone): keep QR beside the players */
+@media (max-height: 520px) and (min-width: 821px) {
+  .lobby { grid-template-columns: minmax(220px, 32%) 1fr; }
+}
