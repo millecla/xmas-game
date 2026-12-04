@@ -185,3 +185,19 @@ body.racing { overflow: hidden; position: fixed; inset: 0; touch-action: none; o
 .jump-cd { position: absolute; left: 0; bottom: 0; height: 6px; width: 0; background: rgba(255,255,255,.75); }
 .lane-sled { transition: transform .12s ease-out; }
 .lane-sled.air { transform: translateY(-38px) rotate(-8deg); }
+
+/* Obstacle and snowball boxes sit at the top, message first and buttons right under it,
+   away from the tap pads. Answers are dimmed and ignored for the first moment. */
+.overlay.top { align-items: flex-start; padding-top: max(16px, env(safe-area-inset-top)); overflow-y: auto; }
+.obstacle-options.locked button { opacity: .45; pointer-events: none; }
+/* short screens (phones in landscape): keep the whole box visible */
+@media (max-height: 480px) {
+  .obstacle-box, .snowball-box { padding: .6rem; }
+  .obstacle-box h2, .snowball-box h2 { font-size: 1.2rem; }
+  .obstacle-ask { font-size: 1.2rem; }
+  .obstacle-ask2, .snowball-help2 { margin-bottom: .4em; }
+  .obstacle-options button, .obstacle-options.four button { aspect-ratio: auto; min-height: 56px; font-size: 2rem; }
+  .arrow-seq span { width: 2.4rem; height: 2.4rem; font-size: 1.5rem; }
+  .lane { height: 64px; }
+  .jump-btn { min-height: 64px; font-size: 1.6rem; }
+}

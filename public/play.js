@@ -30,6 +30,11 @@
   // local mirror of the server's jump rules, so the button reacts instantly
   const jumpState = { airUntil: 0, nextJumpAt: 0 };
   let arrowProgress = 0;         // local progress in an arrow-sequence obstacle
+  // Answers are ignored for a moment after an obstacle appears, so taps meant
+  // for the pads (or a leftover arrow key) never count as a wrong answer.
+  const OBSTACLE_LOCK_MS = 600;
+  let obstacleReadyAt = 0;
+  let obstacleLockTimer = null;
   let currentObstacle = null;
   const ARROW_GLYPH = { U: '↑', D: '↓', L: '←', R: '→' };
   const ARROW_KEY = { arrowup: 'U', w: 'U', arrowdown: 'D', s: 'D', arrowleft: 'L', a: 'L', arrowright: 'R', d: 'R' };
@@ -372,7 +377,15 @@
       opts.replaceChildren(...o.options.map((sym, i) => optionButton(sym, sym, String(i + 1), choose)));
       keys.hidden = true;
     }
+    obstacleReadyAt = performance.now() + OBSTACLE_LOCK_MS;
+    opts.classList.add('locked');
+    clearTimeout(obstacleLockTimer);
+    obstacleLockTimer = setTimeout(() => opts.classList.remove('locked'), OBSTACLE_LOCK_MS);
     $('obstacle').hidden = false;
+  }
+
+  function obstacleLocked() {
+    return performance.now() < obstacleReadyAt;
   }
 
   function renderArrowSeq() {
@@ -384,14 +397,14 @@
   }
 
   function choose(sym) {
-    if ($('obstacle').hidden) return;
+    if ($('obstacle').hidden || obstacleLocked()) return;
     $('obstacle').hidden = true;
     socket.emit('player:obstacle', { choice: sym });
   }
 
   function chooseArrow(a) {
     const o = currentObstacle;
-    if ($('obstacle').hidden || !o || o.type !== 'arrows') return;
+    if ($('obstacle').hidden || obstacleLocked() || !o || o.type !== 'arrows') return;
     socket.emit('player:obstacle', { choice: a });
     if (a === o.seq[arrowProgress]) {
       arrowProgress++;
@@ -492,6 +505,7 @@
         if (me?.obstacle && !$('obstacle').hidden) {
           const frac = Math.max(0, (me.obstacle.expiresAt - now) / 5000);
           $('obstacle-timer-fill').style.width = (frac * 100).toFixed(1) + '%';
+          if (!obstacleLocked()) $('obstacle-options').classList.remove('locked'); // in case the timer fired late
         }
       }
     }
